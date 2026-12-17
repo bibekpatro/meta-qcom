@@ -31,7 +31,12 @@ KERNEL_LOCALVERSION ?= "${@qcom_kernel_localversion(d)}"
 
 SRC_URI = " \
     git://github.com/qualcomm-linux/kernel.git;${SRCBRANCH};protocol=https \
-    file://0001-tools-use-basename-to-identify-file-in-gen-mach-type.patch \
+"
+
+# Shikra OP-TEE bringup patches
+SRC_URI += " \
+    file://0001-arm64-dts-qcom-shikra-disable-camera-cdsp-and-set-watchdog-timeout.patch \
+    file://0002-remoteproc-qcom-pas-increase-start-timeout-to-24h.patch \
 "
 
 # Additional kernel configs.
