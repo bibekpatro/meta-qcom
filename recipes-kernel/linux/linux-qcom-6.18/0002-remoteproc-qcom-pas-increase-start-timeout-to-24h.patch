@@ -1,0 +1,27 @@
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Subject: [PATCH] remoteproc: qcom: pas: Increase start timeout to 24h
+
+Increase the qcom_q6v5_wait_for_start() timeout from 5 seconds to 24
+hours to allow interactive modem (MPSS) bring-up without the kernel
+declaring a timeout mid-session.
+
+Upstream-Status: Inappropriate [debug/development only]
+
+---
+ drivers/remoteproc/qcom_q6v5_pas.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -364,7 +364,7 @@ static int qcom_pas_start(struct rproc *rproc)
+ 		goto unmap_carveout;
+ 	}
+
+-	ret = qcom_q6v5_wait_for_start(&pas->q6v5, msecs_to_jiffies(5000));
++	ret = qcom_q6v5_wait_for_start(&pas->q6v5, msecs_to_jiffies(86400000));
+ 	if (ret == -ETIMEDOUT) {
+ 		dev_err(pas->dev, "start timed out\n");
+ 		qcom_pas_shutdown(pas->pas_id);
+--
+2.43.0
